@@ -51,7 +51,7 @@ const chartSchema = {
   rows: rowSchema.describe("Array of row objects; every object uses the same column names"),
   chartType: z.enum(["bar", "line", "area", "scatter", "pie", "donut"]).default("bar"),
   xField: z.string().min(1),
-  yField: z.string().min(1),
+  yField: z.string().min(1).optional(),
   yFields: z.array(z.string().min(1)).max(6).optional(),
   title: z.string().max(120).optional(),
   width: z.number().int().min(480).max(1600).default(960),
