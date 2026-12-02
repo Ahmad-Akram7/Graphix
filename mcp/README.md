@@ -20,7 +20,7 @@ Chart types: bar, line, area, scatter, pie and donut. Bar, line and area support
 
 ## Run locally
 
-Requirements: Node.js 20.19+ and npm.
+Requirements: Node.js 22.19+ and npm.
 
 ```bash
 cd mcp
