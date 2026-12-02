@@ -15,6 +15,9 @@ export function validateRows(rows) {
   if (!rows.every((row) => row && typeof row === "object" && !Array.isArray(row))) {
     throw new Error("Every row must be a JSON object.");
   }
+  if (rows.some((row) => Object.values(row).some((value) => value !== null && !["string", "number", "boolean"].includes(typeof value)))) {
+    throw new Error("Cell values must be strings, numbers, booleans, or null.");
+  }
   const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
   if (!columns.length || columns.length > 40) throw new Error("Datasets must contain between 1 and 40 columns.");
   return columns;
