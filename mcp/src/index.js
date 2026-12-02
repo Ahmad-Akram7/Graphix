@@ -1,5 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/server";
-import { createMcpHandler } from "agents/mcp/server";
+import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { analyzeRows, csvToString, parseCsv, renderChartSvg, validateRows } from "./renderer.js";
 import { Resvg, initWasm } from "@resvg/resvg-wasm";
@@ -124,7 +123,7 @@ function createServer() {
   }));
   return server;
 }
-const mcpHandler = createMcpHandler(createServer, { route: "/mcp" });
+const mcpHandler = createMcpHandler(createServer);
 
 function authorized(request, env) {
   if (!env.GRAPHIX_API_TOKEN) return true;
