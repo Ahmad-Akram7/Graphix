@@ -78,7 +78,7 @@ function createServer() {
       csv: z.string().min(1).max(2_000_000),
       chartType: chartSchema.chartType,
       xField: z.string().min(1),
-      yField: z.string().min(1),
+      yField: z.string().min(1).optional(),
       yFields: chartSchema.yFields,
       title: chartSchema.title,
       width: chartSchema.width,
