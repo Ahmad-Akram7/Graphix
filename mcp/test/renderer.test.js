@@ -13,7 +13,11 @@ test("renders valid SVG for supported chart families", () => {
     const svg = renderChartSvg({ rows, chartType, xField: "Month", yField: "Sales" });
     assert.match(svg, /^<svg/);
     assert.ok(svg.endsWith("</svg>"));
-    assert.match(svg, /Sales/);
+    if (["pie", "donut"].includes(chartType)) {
+      assert.match(svg, /Jan/);
+    } else {
+      assert.match(svg, /Sales/);
+    }
   }
 });
 test("scatter requires numeric X and Y and renders points", () => {
