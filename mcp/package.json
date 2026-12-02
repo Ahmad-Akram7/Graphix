@@ -1,0 +1,21 @@
+{
+  "name": "@ahmad-akram/graphix-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote MCP and HTTP chart-rendering service for Graphix",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@resvg/resvg-wasm": "2.6.2",
+    "agents": "^0.14.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}
