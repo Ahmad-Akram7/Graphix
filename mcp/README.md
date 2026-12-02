@@ -84,7 +84,7 @@ Set `outputFormat` to `svg` to receive SVG instead. PNG is rasterized inside the
 ## Input limits and privacy
 
 - Up to 10,000 rows and 40 columns per chart request.
-- CSV request bodies are limited to 2 MB; REST JSON request bodies are limited to 2 MB.
+- CSV text is limited to 2 million characters; REST JSON request bodies are limited to 2 MB.
 - Output dimensions are clamped to 480–1,600 px wide and 320–1,200 px high.
 - No database or object storage is used. Requests are rendered in memory and are not retained by Graphix.
 - Do not send credentials, secrets, or sensitive personal data in chart datasets.
