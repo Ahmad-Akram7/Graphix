@@ -1,0 +1,2 @@
+# Optional. If omitted, the Worker endpoints are public.
+GRAPHIX_API_TOKEN="replace-with-a-long-random-token"
