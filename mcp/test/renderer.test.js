@@ -46,3 +46,16 @@ test("analyzes numeric and text fields", () => {
   assert.equal(summary.fields.find((f) => f.name === "Sales").sum, 42);
   assert.equal(summary.fields.find((f) => f.name === "Month").type, "text");
 });
+
+test("rejects pie charts with no positive values", () => {
+  assert.throws(() => renderChartSvg({
+    rows: [{ label: "A", value: 0 }, { label: "B", value: -1 }],
+    chartType: "pie", xField: "label", yField: "value"
+  }), /positive total/);
+});
+test("requires numeric X values for scatter charts", () => {
+  assert.throws(() => renderChartSvg({
+    rows: [{ category: "A", value: 2 }],
+    chartType: "scatter", xField: "category", yField: "value"
+  }), /numeric X and Y/);
+});
