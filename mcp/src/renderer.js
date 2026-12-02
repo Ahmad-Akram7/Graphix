@@ -113,10 +113,15 @@ export function renderChartSvg({
       const x2 = cx + radius * Math.cos(next), y2 = cy + radius * Math.sin(next);
       const large = next - angle > Math.PI ? 1 : 0;
       const inner = chartType === "donut" ? radius * 0.58 : 0;
-      const path = inner
-        ? `M ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2} L ${cx + inner * Math.cos(next)} ${cy + inner * Math.sin(next)} A ${inner} ${inner} 0 ${large} 0 ${cx + inner * Math.cos(angle)} ${cy + inner * Math.sin(angle)} Z`
-        : `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z`;
-      parts.push(svgNode("path", `d="${path}" fill="${palette[index % palette.length]}" stroke="${bg}" stroke-width="2"`));
+      if (item.value === total) {
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="${radius}" fill="${palette[index % palette.length]}"/>`);
+        if (inner) parts.push(`<circle cx="${cx}" cy="${cy}" r="${inner}" fill="${bg}"/>`);
+      } else {
+        const path = inner
+          ? `M ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2} L ${cx + inner * Math.cos(next)} ${cy + inner * Math.sin(next)} A ${inner} ${inner} 0 ${large} 0 ${cx + inner * Math.cos(angle)} ${cy + inner * Math.sin(angle)} Z`
+          : `M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z`;
+        parts.push(svgNode("path", `d="${path}" fill="${palette[index % palette.length]}" stroke="${bg}" stroke-width="2"`));
+      }
       const ly = plot.top + 18 + index * 27;
       parts.push(`<rect x="${width * 0.68}" y="${ly - 10}" width="9" height="9" rx="2" fill="${palette[index % palette.length]}"/>`);
       parts.push(svgText(width * 0.68 + 18, ly, `${item.label.slice(0, 22)} · ${(item.value / total * 100).toFixed(1)}%`, { fill: ink, "font-size": 12, ...{ "font-family": "Inter,Arial,sans-serif" } }));
@@ -158,13 +163,15 @@ export function renderChartSvg({
       if (chartType === "bar") {
         points.forEach((p) => {
           const x = plot.left + p.i * slot + (slot - groupW) / 2 + si * barW;
-          const top = y(p.value), h = plot.bottom - top;
+          const zeroY = y(0), valueY = y(p.value);
+          const top = Math.min(zeroY, valueY), h = Math.abs(zeroY - valueY);
           parts.push(`<rect x="${x + 1}" y="${top}" width="${Math.max(1, barW - 3)}" height="${Math.max(1, h)}" rx="3" fill="${palette[si % palette.length]}"><title>${esc(p.d.label)} · ${esc(field)}: ${p.value}</title></rect>`);
           if (showValues && data.length < 35) parts.push(svgText(x + barW / 2, top - 8, fmt(p.value), { fill: muted, "font-size": 10, "text-anchor": "middle", "font-family": "Inter,Arial,sans-serif" }));
         });
       } else {
         if (chartType === "area" && coords.length) {
-          const area = `M ${coords[0].x} ${plot.bottom} ` + coords.map((p) => `L ${p.x} ${p.y}`).join(" ") + ` L ${coords.at(-1).x} ${plot.bottom} Z`;
+          const baseline = y(0);
+          const area = `M ${coords[0].x} ${baseline} ` + coords.map((p) => `L ${p.x} ${p.y}`).join(" ") + ` L ${coords.at(-1).x} ${baseline} Z`;
           parts.push(svgNode("path", `d="${area}" fill="${palette[si % palette.length]}" opacity=".13"`));
         }
         parts.push(svgNode("polyline", `points="${coords.map((p) => `${p.x},${p.y}`).join(" ")}" fill="none" stroke="${palette[si % palette.length]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`));
