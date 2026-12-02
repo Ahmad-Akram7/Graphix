@@ -147,10 +147,12 @@ export default {
       if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(request.headers.get("origin")) });
       if (request.method !== "POST") return Response.json({ error: "Use POST /api/render" }, { status: 405 });
       if (!authorized(request, env)) return Response.json({ error: "Unauthorized" }, { status: 401 });
-      const length = Number(request.headers.get("content-length") || 0);
-      if (length > 2_000_000) return Response.json({ error: "Request body exceeds 2 MB" }, { status: 413 });
       try {
-        const input = await request.json();
+        const raw = await request.text();
+        if (new TextEncoder().encode(raw).byteLength > 2_000_000) {
+          return Response.json({ error: "Request body exceeds 2 MB" }, { status: 413 });
+        }
+        const input = JSON.parse(raw);
         const svg = renderChartSvg(input);
         const format = input.outputFormat || "png";
         const headers = { ...corsHeaders(request.headers.get("origin")), "cache-control": "no-store" };
