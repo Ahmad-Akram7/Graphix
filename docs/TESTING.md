@@ -39,3 +39,22 @@ Use this checklist when reviewing a change or preparing a release. These are tes
 - Chart rendering is capped at 250 records; the table preview is capped at 500 rows.
 - The scatter-style chart plots a selected value against record order. It does not accept separate X and Y numeric fields yet.
 - These checks are manual. Do not describe the app as browser-tested or screen-reader-tested until those tests have been run and recorded.
+
+
+## 6. Test the remote MCP service
+
+From the `mcp/` directory, install dependencies and run `npm test`. Then start the Worker with `npm run dev` and use MCP Inspector at `http://localhost:8787/mcp`.
+
+- [ ] Confirm `/health` returns the service name and an OK status.
+- [ ] List tools and confirm all five Graphix tools are discoverable.
+- [ ] Render bar, line, area, scatter, pie, and donut charts from JSON rows.
+- [ ] Render a chart from CSV containing quoted commas, escaped quotes, and CRLF line endings.
+- [ ] Request both PNG and SVG output; open the PNG and SVG to confirm they are valid.
+- [ ] Render multiple numeric series for bar, line, and area charts.
+- [ ] Analyze a dataset containing missing numeric values and text fields.
+- [ ] Export rows to CSV and verify correct quoting.
+- [ ] Test invalid fields, non-numeric scatter X values, empty/negative pie totals, oversized inputs, and unsupported chart types.
+- [ ] Configure `GRAPHIX_API_TOKEN`; verify requests without a valid bearer token receive 401 and valid requests succeed.
+- [ ] Confirm request data is not retained after the response.
+
+Cloudflare deployment and PNG rasterization must be verified in the target Worker environment before calling the hosted service production-ready. These repository checks do not claim that deployment has already occurred.
