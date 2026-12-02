@@ -12,7 +12,7 @@ test("renders valid SVG for supported chart families", () => {
   for (const chartType of ["bar", "line", "area", "pie", "donut"]) {
     const svg = renderChartSvg({ rows, chartType, xField: "Month", yField: "Sales" });
     assert.match(svg, /^<svg/);
-    assert.match(svg, /</svg>$/);
+    assert.ok(svg.endsWith("</svg>"));
     assert.match(svg, /Sales/);
   }
 });
