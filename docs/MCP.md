@@ -1,3 +1,5 @@
+# Graphix MCP
+
 ## Connect AI agents with Graphix
 
 The repository also includes a Cloudflare Workers MCP server. Agents can send JSON rows or CSV and receive PNG/SVG charts, inspect datasets, and export CSV.
