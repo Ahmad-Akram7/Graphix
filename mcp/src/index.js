@@ -162,6 +162,7 @@ export default {
       }
     }
     if (url.pathname === "/mcp") {
+      if (request.method === "OPTIONS") return mcpHandler(request, env, ctx);
       if (!authorized(request, env)) return Response.json({ error: "Unauthorized" }, { status: 401 });
       return mcpHandler(request, env, ctx);
     }
