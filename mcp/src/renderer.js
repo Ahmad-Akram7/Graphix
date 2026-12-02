@@ -98,7 +98,11 @@ export function renderChartSvg({
   const font = 'font-family="Inter,Arial,sans-serif"';
   if (chartType === "pie" || chartType === "donut") {
     if (series.length !== 1) throw new Error("Pie and donut charts support one value field.");
-    const items = data.map((d) => ({ label: d.label, value: Math.max(0, Number(d.row[series[0]]) || 0) }));
+    let items = data.map((d) => ({ label: d.label, value: Math.max(0, Number(d.row[series[0]]) || 0) }));
+    if (items.length > 10) {
+      const rest = items.slice(9).reduce((sum, item) => sum + item.value, 0);
+      items = [...items.slice(0, 9), { label: "Other", value: rest }];
+    }
     const total = items.reduce((sum, item) => sum + item.value, 0);
     if (total <= 0) throw new Error("Pie and donut charts need a positive total.");
     const cx = width * 0.37, cy = plot.top + plotH / 2, radius = Math.min(plotH * 0.43, width * 0.2);
